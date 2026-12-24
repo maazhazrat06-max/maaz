@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World Animation</title>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #090919, #241044, #091c35);
+        background-size: 300% 300%;
+        animation: bg 6s infinite alternate;
+    }
+
+    @keyframes bg{
+        0%{background-position: left;}
+        100%{background-position: right;}
+    }
+
+    .container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 20px;
+    }
+
+    span{
+        font-size: 110px;
+        font-weight: 900;
+        font-family: sans-serif;
+        position: relative;
+        top: 90px;
+
+        animation: jump 2s infinite alternate;
+
+        background: url(https://th.bing.com/th/id/R.4b574f88e0dce6b09c58e6e4e034e1ca?rik=JoWALewg3fqNcg&pid=ImgRaw&r=0);
+
+        background-size: cover;
+        background-position: center;
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        filter: drop-shadow(0px 5px 10px #00eaff);
+
+        transition: 0.4s;
+    }
+
+    @keyframes jump{
+        0%{
+            top: 90px;
+            transform: scale(0.8) rotate(-5deg);
+        }
+
+        100%{
+            top: -90px;
+            transform: scale(1.1) rotate(5deg);
+        }
+    }
+
+    span:nth-child(2){animation-delay: 0.2s;}
+    span:nth-child(3){animation-delay: 0.4s;}
+    span:nth-child(4){animation-delay: 0.6s;}
+    span:nth-child(5){animation-delay: 0.8s;}
+    span:nth-child(6){animation-delay: 1s;}
+    span:nth-child(7){animation-delay: 1.2s;}
+    span:nth-child(8){animation-delay: 1.4s;}
+    span:nth-child(9){animation-delay: 1.6s;}
+    span:nth-child(10){animation-delay: 1.8s;}
+    span:nth-child(11){animation-delay: 2s;}
+
+    span:hover{
+        transform: scale(1.4) !important;
+        filter: drop-shadow(0px 0px 20px #ff00ff);
+        cursor: pointer;
+    }
+
+    .heading{
+        position: absolute;
+        top: 15%;
+        color: white;
+        font-family: sans-serif;
+        font-size: 25px;
+        letter-spacing: 8px;
+        text-shadow: 0px 0px 15px cyan;
+    }
+
+    .bottom{
+        position: absolute;
+        bottom: 12%;
+        color: #00eaff;
+        font-family: sans-serif;
+        letter-spacing: 5px;
+        font-size: 14px;
+        animation: fade 2s infinite alternate;
+    }
+
+    @keyframes fade{
+        from{opacity: 0.3;}
+        to{opacity: 1;}
+    }
+
+    ::selection{
+        background: purple;
+        color: white;
+    }
+
+    @media(max-width: 600px){
+        span{
+            font-size: 40px;
+        }
+
+        .heading{
+            font-size: 16px;
+            letter-spacing: 4px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+    <div class="heading">CSS ANIMATION</div>
+
+    <div class="container">
+        <span>H</span>
+        <span>E</span>
+        <span>L</span>
+        <span>L</span>
+        <span>O</span>
+        <span>W</span>
+        <span>O</span>
+        <span>R</span>
+        <span>L</span>
+        <span>D</span>
+        <span>!</span>
+    </div>
+
+    <div class="bottom">LEARN CSS • CREATE MAGIC</div>
+
+</body>
+</html>
